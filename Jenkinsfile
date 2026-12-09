@@ -22,6 +22,21 @@ pipeline {
                 }
             }
         }
+
+        stage('Analyse qualité de code (SonarQube)') {
+            steps {
+                dir('backend') {
+                    withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
+                        sh """
+                            mvn sonar:sonar \
+                              -Dsonar.projectKey=gestion-projets-backend \
+                              -Dsonar.host.url=http://localhost:9000 \
+                              -Dsonar.token=${SONAR_TOKEN}
+                        """
+                    }
+                }
+            }
+        }
     }
 
     post {
