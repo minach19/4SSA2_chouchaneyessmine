@@ -18,12 +18,14 @@ import java.util.List;
 @Transactional
 public class ProjetDetailleServiceImpl implements IProjetDetailleService {
 
+    private static final String PROJET_DETAILLE_NOT_FOUND =
+            "Projet détaillé introuvable avec l'ID : ";
+
     private final ProjetDetailleRepository projetDetailleRepository;
     private final ProjetRepository projetRepository;
 
     @Override
     public ProjetDetaille addProjetDetaille(ProjetDetaille projetDetaille) {
-
         if (projetDetaille == null) {
             throw new IllegalArgumentException(
                     "Le projet détaillé ne peut pas être null"
@@ -35,7 +37,6 @@ public class ProjetDetailleServiceImpl implements IProjetDetailleService {
 
     @Override
     public ProjetDetaille updateProjetDetaille(ProjetDetaille projetDetaille) {
-
         if (projetDetaille == null || projetDetaille.getId() == null) {
             throw new IllegalArgumentException(
                     "Projet détaillé ou ID invalide"
@@ -44,8 +45,7 @@ public class ProjetDetailleServiceImpl implements IProjetDetailleService {
 
         projetDetailleRepository.findById(projetDetaille.getId())
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "Projet détaillé introuvable avec l'ID : "
-                                + projetDetaille.getId()
+                        PROJET_DETAILLE_NOT_FOUND + projetDetaille.getId()
                 ));
 
         return projetDetailleRepository.save(projetDetaille);
@@ -53,14 +53,13 @@ public class ProjetDetailleServiceImpl implements IProjetDetailleService {
 
     @Override
     public void deleteProjetDetaille(Long id) {
-
         if (id == null) {
             throw new IllegalArgumentException("ID invalide");
         }
 
         if (!projetDetailleRepository.existsById(id)) {
             throw new IllegalArgumentException(
-                    "Projet détaillé introuvable avec l'ID : " + id
+                    PROJET_DETAILLE_NOT_FOUND + id
             );
         }
 
@@ -70,14 +69,13 @@ public class ProjetDetailleServiceImpl implements IProjetDetailleService {
     @Override
     @Transactional(readOnly = true)
     public ProjetDetaille getProjetDetailleById(Long id) {
-
         if (id == null) {
             throw new IllegalArgumentException("ID invalide");
         }
 
         return projetDetailleRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "Projet détaillé introuvable avec l'ID : " + id
+                        PROJET_DETAILLE_NOT_FOUND + id
                 ));
     }
 
@@ -90,7 +88,6 @@ public class ProjetDetailleServiceImpl implements IProjetDetailleService {
     @Override
     @Transactional(readOnly = true)
     public List<ProjetDetaille> getProjetDetaillesByProjet(Long projetId) {
-
         if (projetId == null) {
             throw new IllegalArgumentException("ID projet invalide");
         }
@@ -103,7 +100,6 @@ public class ProjetDetailleServiceImpl implements IProjetDetailleService {
             Long projetDetailleId,
             Long projetId
     ) {
-
         if (projetDetailleId == null || projetId == null) {
             throw new IllegalArgumentException(
                     "Les IDs du projet détaillé et du projet sont obligatoires"
@@ -113,8 +109,7 @@ public class ProjetDetailleServiceImpl implements IProjetDetailleService {
         ProjetDetaille projetDetaille =
                 projetDetailleRepository.findById(projetDetailleId)
                         .orElseThrow(() -> new IllegalArgumentException(
-                                "Projet détaillé introuvable avec l'ID : "
-                                        + projetDetailleId
+                                PROJET_DETAILLE_NOT_FOUND + projetDetailleId
                         ));
 
         Projet projet = projetRepository.findById(projetId)
