@@ -21,13 +21,15 @@ import java.util.List;
 @Transactional
 public class EquipeServiceImpl implements IEquipeService {
 
+    private static final String EQUIPE_NOT_FOUND =
+            "Equipe introuvable avec l'ID : ";
+
     private final EquipeRepository equipeRepository;
     private final EntrepriseRepository entrepriseRepository;
     private final ProjetRepository projetRepository;
 
     @Override
     public Equipe addEquipe(Equipe equipe) {
-
         if (equipe == null) {
             throw new IllegalArgumentException("L'équipe ne peut pas être null");
         }
@@ -41,14 +43,13 @@ public class EquipeServiceImpl implements IEquipeService {
 
     @Override
     public Equipe updateEquipe(Equipe equipe) {
-
         if (equipe == null || equipe.getId() == null) {
             throw new IllegalArgumentException("Equipe ou ID invalide");
         }
 
         equipeRepository.findById(equipe.getId())
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "Equipe introuvable avec l'ID : " + equipe.getId()
+                        EQUIPE_NOT_FOUND + equipe.getId()
                 ));
 
         return equipeRepository.save(equipe);
@@ -56,13 +57,12 @@ public class EquipeServiceImpl implements IEquipeService {
 
     @Override
     public void deleteEquipe(Long id) {
-
         if (id == null) {
             throw new IllegalArgumentException("ID invalide");
         }
 
         if (!equipeRepository.existsById(id)) {
-            throw new IllegalArgumentException("Equipe introuvable avec l'ID : " + id);
+            throw new IllegalArgumentException(EQUIPE_NOT_FOUND + id);
         }
 
         equipeRepository.deleteById(id);
@@ -71,14 +71,13 @@ public class EquipeServiceImpl implements IEquipeService {
     @Override
     @Transactional(readOnly = true)
     public Equipe getEquipeById(Long id) {
-
         if (id == null) {
             throw new IllegalArgumentException("ID invalide");
         }
 
         return equipeRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "Equipe introuvable avec l'ID : " + id
+                        EQUIPE_NOT_FOUND + id
                 ));
     }
 
@@ -91,7 +90,6 @@ public class EquipeServiceImpl implements IEquipeService {
     @Override
     @Transactional(readOnly = true)
     public List<Equipe> getEquipesByEntreprise(Long entrepriseId) {
-
         if (entrepriseId == null) {
             throw new IllegalArgumentException("ID entreprise invalide");
         }
@@ -101,14 +99,13 @@ public class EquipeServiceImpl implements IEquipeService {
 
     @Override
     public Equipe assignEquipeToEntreprise(Long equipeId, Long entrepriseId) {
-
         if (equipeId == null || entrepriseId == null) {
             throw new IllegalArgumentException("Les IDs sont obligatoires");
         }
 
         Equipe equipe = equipeRepository.findById(equipeId)
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "Equipe introuvable avec l'ID : " + equipeId
+                        EQUIPE_NOT_FOUND + equipeId
                 ));
 
         Entreprise entreprise = entrepriseRepository.findById(entrepriseId)
@@ -123,14 +120,13 @@ public class EquipeServiceImpl implements IEquipeService {
 
     @Override
     public Equipe assignEquipeToProjet(Long equipeId, Long projetId) {
-
         if (equipeId == null || projetId == null) {
             throw new IllegalArgumentException("Les IDs sont obligatoires");
         }
 
         Equipe equipe = equipeRepository.findById(equipeId)
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "Equipe introuvable avec l'ID : " + equipeId
+                        EQUIPE_NOT_FOUND + equipeId
                 ));
 
         Projet projet = projetRepository.findById(projetId)
