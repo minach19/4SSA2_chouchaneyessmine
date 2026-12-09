@@ -1,16 +1,13 @@
 
 package tn.esprit.backend;
 
-import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+@SpringBootApplication
+public class BackendApplication {
 
-@SpringBootTest
-class BackendApplicationTests {
-
-    @Test
-    void contextLoads() {
-        assertNotNull(BackendApplication.class);
+    public static void main(String[] args) {
+        SpringApplication.run(BackendApplication.class, args);
     }
 }
